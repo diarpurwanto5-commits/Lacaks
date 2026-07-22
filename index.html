@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Share My Location</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 50px auto;
+      text-align: center;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #status {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Share Your Location</h2>
+<p>Your browser will ask for permission before sharing your location.</p>
+
+<button onclick="shareLocation()">Share Location</button>
+
+<div id="status"></div>
+
+<script>
+function shareLocation() {
+  const status = document.getElementById("status");
+
+  if (!navigator.geolocation) {
+    status.textContent = "Geolocation is not supported by your browser.";
+    return;
+  }
+
+  status.textContent = "Requesting permission...";
+
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+
+      status.innerHTML = `
+        <p>Location shared successfully.</p>
+        <p>Latitude: ${lat}</p>
+        <p>Longitude: ${lon}</p>
+        <p><a href="https://maps.google.com/?q=${lat},${lon}" target="_blank">
+          Open in Google Maps
+        </a></p>
+      `;
+
+      // Example:
+      // fetch("/save-location", {
+      //   method: "POST",
+      //   headers: { "Content-Type": "application/json" },
+      //   body: JSON.stringify({ latitude: lat, longitude: lon })
+      // });
+    },
+    (err) => {
+      status.textContent = "Permission denied or location unavailable.";
+    }
+  );
+}
+</script>
+
+</body>
+</html>
